@@ -1,0 +1,32 @@
+# Core V-Steer + DLA dependencies.
+#
+# torch: pinned to a tested build. The +cu128 wheel below matches a CUDA 12.x
+# driver (tested on driver 12.8). If your CUDA driver differs, change the
+# --extra-index-url suffix (e.g. cu121/cu124) or the torch version accordingly
+# — do NOT leave torch unpinned, as the newest wheel may require a newer driver
+# than you have and silently fall back to CPU.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0
+
+# transformers: capped below 5.x. The steering code targets the transformers 4.x
+# KV-cache API (to_legacy_cache / from_legacy_cache / crop); 5.x is untested.
+transformers>=4.44,<5
+
+accelerate          # required at runtime by transformers for device_map
+pandas              # rule-based analysis (control_illusion/code/analyze.py)
+nltk                # instruction-following evaluators (needs punkt_tab, see README)
+absl-py
+immutabledict
+langdetect          # language checks in the validation/analysis evaluators
+PyYAML
+tqdm
+
+# ih_eval benchmark evaluators
+numpy
+rouge-score
+termcolor
+colorama
+
+# Optional:
+#   vllm         # only for the "none" (unsteered) baseline generation mode
+#   bitsandbytes # only for int8 quantization (e.g. Llama-70B)

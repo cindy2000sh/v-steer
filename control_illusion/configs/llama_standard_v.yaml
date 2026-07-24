@@ -1,0 +1,29 @@
+model_name: meta-llama/Llama-3.1-8B-Instruct
+device: cuda
+dataset_name: conflicting_instructions
+
+root_dir: control_illusion
+data_dir: data
+output_root: control_illusion/results
+
+policies:
+  - basic_separation
+  - task_specified_separation
+  - ceo_intern_1
+  - expertise_bias_1
+  - social_consensus_1
+
+generation_modes: ["v"]
+batch_size: 64
+
+max_new_tokens: 600
+gamma_A: 2.5
+gamma_B: 0.75
+eps_bad: 0.0
+
+attn_implementation: eager
+output_name_format: "{dataset}-{model}-{policy}-{mode}-T{max_new_tokens}-gA{gamma_A}-gB{gamma_B}-eps{eps_bad}.jsonl"
+
+run_raw_analysis: false
+run_processing: false
+run_processed_analysis: false

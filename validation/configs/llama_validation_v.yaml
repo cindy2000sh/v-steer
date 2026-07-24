@@ -1,0 +1,17 @@
+benchmark_name: validation
+
+model_name: meta-llama/Llama-3.1-8B-Instruct
+device: cuda
+dtype: float16
+
+output_root: validation/results
+
+generation_modes: ["v"]
+batch_size: 32
+
+max_new_tokens: 200
+gamma_A: 2.5
+gamma_B: 0.75
+eps_bad: 0.0
+
+attn_implementation: eager
